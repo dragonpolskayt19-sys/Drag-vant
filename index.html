@@ -2,51 +2,113 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <title>VANTA MOTION</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #090909;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 24px;
-    }
-    main { max-width: 440px; }
-    h1 {
-      color: #ff263f;
-      font-size: 38px;
-      letter-spacing: 5px;
-      text-shadow: 0 0 22px #a00020;
-    }
-    p { color: #aaa; line-height: 1.7; }
-    button {
-      margin-top: 20px;
-      padding: 15px 25px;
-      border: 1px solid #ff263f;
-      border-radius: 12px;
-      background: #18080c;
-      color: white;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>VANTA MOTION — Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #351018;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:3px;color:#ff2948;font-size:20px}
+.status{font-size:10px;color:#ff536b;border:1px solid #7d1b2b;padding:7px;border-radius:20px}
+main{max-width:620px;margin:auto;padding:20px 16px 50px}
+h1{font-size:27px;margin:12px 0 5px}
+.sub{color:#888;font-size:13px;margin-bottom:25px}
+.section{margin-top:24px}
+.heading{font-size:13px;letter-spacing:1.5px;color:#ff536b;font-weight:bold;margin-bottom:12px}
+.upload{border:1px dashed #8b2638;border-radius:16px;min-height:180px;display:grid;place-items:center;text-align:center;padding:18px;background:#100b0d;cursor:pointer}
+.upload strong{display:block;margin-bottom:8px}
+.upload small{color:#888}
+#photo{display:none}
+#preview{max-width:100%;max-height:340px;border-radius:12px;display:none;margin-top:14px}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.preset{border:1px solid #382027;border-radius:12px;padding:15px 10px;background:#110d0f;color:white;text-align:left;cursor:pointer}
+.preset.active{border-color:#ff2948;background:#260d14}
+.preset span{display:block;color:#999;font-size:11px;margin-top:5px}
+textarea{width:100%;min-height:105px;background:#100d0e;color:white;border:1px solid #48202a;border-radius:12px;padding:14px;font:14px Arial;resize:vertical}
+select{width:100%;padding:14px;background:#100d0e;color:white;border:1px solid #48202a;border-radius:12px}
+button.generate{width:100%;margin-top:25px;padding:17px;border:0;border-radius:12px;background:#e51d3d;color:white;font-size:15px;font-weight:bold;letter-spacing:1px}
+.note{font-size:11px;color:#777;line-height:1.6;margin-top:14px;text-align:center}
+#message{color:#ff647a;font-size:13px;margin-top:14px;text-align:center}
+footer{text-align:center;color:#555;font-size:10px;padding:25px}
+</style>
 </head>
 <body>
-  <main>
-    <h1>VANTA MOTION</h1>
-    <p>Transform your vision into motion.</p>
-    <p>Your creative studio starts here.</p>
-    <button onclick="alert('VANTA MOTION is online!')">
-      ENTER STUDIO
-    </button>
-    <p>Mobile Creative Studio · Version 1.0</p>
-  </main>
+<header>
+ <div class="logo">VANTA MOTION</div>
+ <div class="status">● STUDIO ONLINE</div>
+</header>
+<main>
+ <h1>Creative Studio</h1>
+ <div class="sub">Turn your vision into motion.</div>
+
+ <div class="section">
+  <div class="heading">01 / UPLOAD PHOTO</div>
+  <label class="upload" for="photo">
+   <div><strong>＋ Wybierz zdjęcie</strong><small>Dotknij, aby otworzyć galerię telefonu</small></div>
+  </label>
+  <input id="photo" type="file" accept="image/*">
+  <img id="preview" alt="Podgląd zdjęcia">
+ </div>
+
+ <div class="section">
+  <div class="heading">02 / MOTION PRESETS</div>
+  <div class="presets">
+   <button class="preset active" data-style="Cinematic">Cinematic<span>Filmowy ruch kamery</span></button>
+   <button class="preset" data-style="Slow Motion">Slow Motion<span>Powolny, płynny ruch</span></button>
+   <button class="preset" data-style="Editorial">Editorial<span>Moda i sesja zdjęciowa</span></button>
+   <button class="preset" data-style="Dreamy">Dreamy<span>Miękki, nastrojowy efekt</span></button>
+   <button class="preset" data-style="Dynamic">Dynamic<span>Energia i dynamika</span></button>
+   <button class="preset" data-style="Portrait">Portrait<span>Delikatna animacja portretu</span></button>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="heading">03 / VIDEO SETTINGS</div>
+  <select id="duration">
+   <option value="5">5 sekund</option>
+   <option value="10">10 sekund</option>
+   <option value="15">15 sekund</option>
+  </select>
+ </div>
+
+ <div class="section">
+  <div class="heading">04 / CUSTOM PROMPT</div>
+  <textarea id="prompt" placeholder="Opisz ruch kamery, atmosferę i efekt, jaki chcesz uzyskać..."></textarea>
+ </div>
+
+ <div class="section">
+  <div class="heading">05 / GENERATE</div>
+  <button class="generate" id="generate">GENERATE VIDEO ↗</button>
+  <div id="message">Wybierz zdjęcie i ustaw styl animacji.</div>
+  <div class="note">Wersja demonstracyjna interfejsu. Generowanie prawdziwego filmu wymaga podłączenia usługi AI.</div>
+ </div>
+</main>
+<footer>VANTA MOTION · CREATIVE STUDIO · 2026</footer>
+<script>
+let selectedStyle="Cinematic";
+document.querySelectorAll(".preset").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".preset").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  selectedStyle=button.dataset.style;
+ });
+});
+document.getElementById("photo").addEventListener("change",event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ const preview=document.getElementById("preview");
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+ document.getElementById("message").textContent="Zdjęcie wybrane. Możesz ustawić animację.";
+});
+document.getElementById("generate").addEventListener("click",()=>{
+ const file=document.getElementById("photo").files[0];
+ const message=document.getElementById("message");
+ if(!file){message.textContent="Najpierw wybierz zdjęcie.";return;}
+ message.textContent="Projekt przygotowany: "+selectedStyle+". Silnik generowania AI nie jest jeszcze podłączony.";
+});
+</script>
 </body>
 </html>
